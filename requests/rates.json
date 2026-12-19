@@ -1,0 +1,35 @@
+{
+  "currency": "USD",
+  "lengthCm": 30,
+  "widthCm": 20,
+  "heightCm": 20,
+  "grams": 900,
+  "offers": [
+    {
+      "service": "A",
+      "divisor": 5000,
+      "stepGrams": 500,
+      "fuelBps": 1250,
+      "extraCents": 100,
+      "bands": [
+        {
+          "throughGrams": 2500,
+          "baseCents": 1000
+        }
+      ]
+    },
+    {
+      "service": "B",
+      "divisor": 5000,
+      "stepGrams": 500,
+      "fuelBps": 500,
+      "extraCents": 100,
+      "bands": [
+        {
+          "throughGrams": 2500,
+          "baseCents": 1000
+        }
+      ]
+    }
+  ]
+}

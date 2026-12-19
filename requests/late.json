@@ -1,0 +1,13 @@
+{
+  "asOf": "2026-10-02T12:00:00Z",
+  "graceMinutes": 15,
+  "shipments": [
+    {
+      "ref": "X1",
+      "promised": "2026-10-01T12:00:00Z",
+      "delivered": "2026-10-01T13:00:00Z",
+      "claimBy": "2026-10-10T12:00:00Z",
+      "excluded": false
+    }
+  ]
+}

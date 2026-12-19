@@ -1,0 +1,124 @@
+{
+  "current": {
+    "lat": -26.2,
+    "lon": 28.04,
+    "radiusM": 50
+  },
+  "train": [
+    {
+      "id": "a0",
+      "lat": -26.1991007,
+      "lon": 28.04,
+      "accuracyM": 4,
+      "visit": true
+    },
+    {
+      "id": "a1",
+      "lat": -26.1991726,
+      "lon": 28.04,
+      "accuracyM": 4,
+      "visit": true
+    },
+    {
+      "id": "a2",
+      "lat": -26.1990287,
+      "lon": 28.04,
+      "accuracyM": 4,
+      "visit": true
+    },
+    {
+      "id": "a3",
+      "lat": -26.1991456,
+      "lon": 28.04,
+      "accuracyM": 4,
+      "visit": true
+    },
+    {
+      "id": "a4",
+      "lat": -26.1990557,
+      "lon": 28.04,
+      "accuracyM": 4,
+      "visit": true
+    },
+    {
+      "id": "a5",
+      "lat": -26.2000899,
+      "lon": 28.04,
+      "accuracyM": 4,
+      "visit": false
+    },
+    {
+      "id": "a6",
+      "lat": -26.2,
+      "lon": 28.04,
+      "accuracyM": 4,
+      "visit": false
+    },
+    {
+      "id": "a7",
+      "lat": -26.1998651,
+      "lon": 28.04,
+      "accuracyM": 4,
+      "visit": false
+    },
+    {
+      "id": "a8",
+      "lat": -26.1996852,
+      "lon": 28.04,
+      "accuracyM": 4,
+      "visit": false
+    },
+    {
+      "id": "a9",
+      "lat": -26.1995953,
+      "lon": 28.04,
+      "accuracyM": 4,
+      "visit": false
+    }
+  ],
+  "holdout": [
+    {
+      "id": "b0",
+      "lat": -26.1991367,
+      "lon": 28.04,
+      "accuracyM": 4,
+      "visit": true
+    },
+    {
+      "id": "b1",
+      "lat": -26.1991007,
+      "lon": 28.04,
+      "accuracyM": 4,
+      "visit": true
+    },
+    {
+      "id": "b2",
+      "lat": -26.1990647,
+      "lon": 28.04,
+      "accuracyM": 4,
+      "visit": true
+    },
+    {
+      "id": "b3",
+      "lat": -26.199991,
+      "lon": 28.04,
+      "accuracyM": 4,
+      "visit": false
+    },
+    {
+      "id": "b4",
+      "lat": -26.199937,
+      "lon": 28.04,
+      "accuracyM": 4,
+      "visit": false
+    },
+    {
+      "id": "b5",
+      "lat": -26.1996583,
+      "lon": 28.04,
+      "accuracyM": 4,
+      "visit": false
+    }
+  ],
+  "falseArrivalCost": 2
+}

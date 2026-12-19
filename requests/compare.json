@@ -1,0 +1,7 @@
+{
+  "keys": [
+    "sku"
+  ],
+  "before": "sku,product,price,stock\n001,Desk,100,7\n002,Chair,50,2\n003,Lamp,80,1\n004,Tray,19,4",
+  "after": "sku,product,price,stock\n002,Chair,50,2\n001,Desk,120,5\n005,\"Mat, blue\",12,3\n004,Tray,19,4\n004,Tray,20,6\n,Clock,15,1"
+}

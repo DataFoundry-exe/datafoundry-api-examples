@@ -1,0 +1,20 @@
+{
+  "currency": "USD",
+  "expected": [
+    {
+      "code": "fuel",
+      "cents": 250
+    }
+  ],
+  "billed": [
+    {
+      "code": "fuel",
+      "cents": 250
+    },
+    {
+      "code": "fuel",
+      "cents": 250
+    }
+  ],
+  "toleranceCents": 0
+}
