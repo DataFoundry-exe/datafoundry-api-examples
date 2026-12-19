@@ -1,0 +1,1041 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "DataFoundry Direct API",
+    "version": "1.0.0",
+    "description": "Create a key on the DataFoundry playground. Use Authorization Bearer with your direct key. Marketplace keys are separate."
+  },
+  "servers": [
+    {
+      "url": "https://datafoundry-tools.parcel-ops.workers.dev"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "directKey": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "security": [
+    {
+      "directKey": []
+    }
+  ],
+  "paths": {
+    "/v1/calibrate": {
+      "post": {
+        "operationId": "calibrate",
+        "summary": "Evaluate one facility",
+        "description": "Audit one circular fleet geofence against independent confirmed stops and nearby non-visits. Compare missed stops and false arrivals on later events. Returns candidate center, radius, changed event IDs and review flags. Label one WGS84 point per independent event. Use opaque IDs. falseArrivalCost is the relative cost of a false arrival versus a missed visit. Distances in metres. Advisory only.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "current",
+                  "train",
+                  "holdout",
+                  "falseArrivalCost"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "current": {
+                    "type": "object",
+                    "required": [
+                      "lat",
+                      "lon",
+                      "radiusM"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "lat": {
+                        "type": "number",
+                        "minimum": -90,
+                        "maximum": 90
+                      },
+                      "lon": {
+                        "type": "number",
+                        "minimum": -180,
+                        "maximum": 180
+                      },
+                      "radiusM": {
+                        "type": "number",
+                        "minimum": 5,
+                        "maximum": 5000
+                      }
+                    }
+                  },
+                  "train": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 160,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "lat",
+                        "lon",
+                        "accuracyM",
+                        "visit",
+                        "id"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "lat": {
+                          "type": "number",
+                          "minimum": -90,
+                          "maximum": 90
+                        },
+                        "lon": {
+                          "type": "number",
+                          "minimum": -180,
+                          "maximum": 180
+                        },
+                        "accuracyM": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 5000
+                        },
+                        "visit": {
+                          "type": "boolean"
+                        },
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_-]{1,48}$"
+                        }
+                      }
+                    }
+                  },
+                  "holdout": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 160,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "lat",
+                        "lon",
+                        "accuracyM",
+                        "visit",
+                        "id"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "lat": {
+                          "type": "number",
+                          "minimum": -90,
+                          "maximum": 90
+                        },
+                        "lon": {
+                          "type": "number",
+                          "minimum": -180,
+                          "maximum": 180
+                        },
+                        "accuracyM": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 5000
+                        },
+                        "visit": {
+                          "type": "boolean"
+                        },
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_-]{1,48}$"
+                        }
+                      }
+                    }
+                  },
+                  "falseArrivalCost": {
+                    "type": "number",
+                    "minimum": 0.1,
+                    "maximum": 100
+                  }
+                }
+              },
+              "example": {
+                "current": {
+                  "lat": -26.2,
+                  "lon": 28.04,
+                  "radiusM": 50
+                },
+                "train": [
+                  {
+                    "id": "a0",
+                    "lat": -26.1991007,
+                    "lon": 28.04,
+                    "accuracyM": 4,
+                    "visit": true
+                  },
+                  {
+                    "id": "a1",
+                    "lat": -26.1991726,
+                    "lon": 28.04,
+                    "accuracyM": 4,
+                    "visit": true
+                  },
+                  {
+                    "id": "a2",
+                    "lat": -26.1990287,
+                    "lon": 28.04,
+                    "accuracyM": 4,
+                    "visit": true
+                  },
+                  {
+                    "id": "a3",
+                    "lat": -26.1991456,
+                    "lon": 28.04,
+                    "accuracyM": 4,
+                    "visit": true
+                  },
+                  {
+                    "id": "a4",
+                    "lat": -26.1990557,
+                    "lon": 28.04,
+                    "accuracyM": 4,
+                    "visit": true
+                  },
+                  {
+                    "id": "a5",
+                    "lat": -26.2000899,
+                    "lon": 28.04,
+                    "accuracyM": 4,
+                    "visit": false
+                  },
+                  {
+                    "id": "a6",
+                    "lat": -26.2,
+                    "lon": 28.04,
+                    "accuracyM": 4,
+                    "visit": false
+                  },
+                  {
+                    "id": "a7",
+                    "lat": -26.1998651,
+                    "lon": 28.04,
+                    "accuracyM": 4,
+                    "visit": false
+                  },
+                  {
+                    "id": "a8",
+                    "lat": -26.1996852,
+                    "lon": 28.04,
+                    "accuracyM": 4,
+                    "visit": false
+                  },
+                  {
+                    "id": "a9",
+                    "lat": -26.1995953,
+                    "lon": 28.04,
+                    "accuracyM": 4,
+                    "visit": false
+                  }
+                ],
+                "holdout": [
+                  {
+                    "id": "b0",
+                    "lat": -26.1991367,
+                    "lon": 28.04,
+                    "accuracyM": 4,
+                    "visit": true
+                  },
+                  {
+                    "id": "b1",
+                    "lat": -26.1991007,
+                    "lon": 28.04,
+                    "accuracyM": 4,
+                    "visit": true
+                  },
+                  {
+                    "id": "b2",
+                    "lat": -26.1990647,
+                    "lon": 28.04,
+                    "accuracyM": 4,
+                    "visit": true
+                  },
+                  {
+                    "id": "b3",
+                    "lat": -26.199991,
+                    "lon": 28.04,
+                    "accuracyM": 4,
+                    "visit": false
+                  },
+                  {
+                    "id": "b4",
+                    "lat": -26.199937,
+                    "lon": 28.04,
+                    "accuracyM": 4,
+                    "visit": false
+                  },
+                  {
+                    "id": "b5",
+                    "lat": -26.1996583,
+                    "lon": 28.04,
+                    "accuracyM": 4,
+                    "visit": false
+                  }
+                ],
+                "falseArrivalCost": 2
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Calibration report or insufficient data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "decision": "suggest_change",
+                  "flags": [],
+                  "sample": {
+                    "train": {
+                      "visits": 5,
+                      "nonVisits": 5
+                    },
+                    "holdout": {
+                      "visits": 3,
+                      "nonVisits": 3
+                    },
+                    "excluded": []
+                  },
+                  "current": {
+                    "lat": -26.2,
+                    "lon": 28.04,
+                    "radiusM": 50
+                  },
+                  "candidate": {
+                    "lat": -26.1991726,
+                    "lon": 28.04,
+                    "radiusM": 22
+                  },
+                  "shiftM": 92,
+                  "training": {
+                    "before": {
+                      "missed": 5,
+                      "falseArrivals": 5,
+                      "borderline": 0,
+                      "loss": 15
+                    },
+                    "after": {
+                      "missed": 0,
+                      "falseArrivals": 0,
+                      "loss": 0,
+                      "borderline": 0
+                    }
+                  },
+                  "holdout": {
+                    "before": {
+                      "missed": 3,
+                      "falseArrivals": 3,
+                      "borderline": 0,
+                      "loss": 9
+                    },
+                    "after": {
+                      "missed": 0,
+                      "falseArrivals": 0,
+                      "borderline": 0,
+                      "loss": 0
+                    }
+                  },
+                  "changedEvents": [
+                    {
+                      "id": "b0",
+                      "corrected": true
+                    },
+                    {
+                      "id": "b1",
+                      "corrected": true
+                    },
+                    {
+                      "id": "b2",
+                      "corrected": true
+                    },
+                    {
+                      "id": "b3",
+                      "corrected": true
+                    },
+                    {
+                      "id": "b4",
+                      "corrected": true
+                    },
+                    {
+                      "id": "b5",
+                      "corrected": true
+                    }
+                  ],
+                  "geojson": {
+                    "type": "Feature",
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        28.04,
+                        -26.1991726
+                      ]
+                    },
+                    "properties": {
+                      "radiusM": 22,
+                      "decision": "suggest_change"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "JSON error"
+          }
+        }
+      }
+    },
+    "/v1/compare": {
+      "post": {
+        "operationId": "compare",
+        "summary": "Compare two data snapshots",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "keys",
+                  "before",
+                  "after"
+                ],
+                "properties": {
+                  "before": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "description": "Comma-delimited CSV with unique headers"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 2000,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    ]
+                  },
+                  "after": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "description": "Comma-delimited CSV with unique headers"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 2000,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    ]
+                  },
+                  "keys": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "uniqueItems": true,
+                    "maxItems": 5,
+                    "minItems": 1
+                  },
+                  "ignore": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "uniqueItems": true,
+                    "maxItems": 60
+                  },
+                  "trim": {
+                    "type": "boolean"
+                  },
+                  "tolerance": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "json",
+                      "xlsx"
+                    ]
+                  }
+                }
+              },
+              "example": {
+                "keys": [
+                  "sku"
+                ],
+                "before": "sku,product,price,stock\n001,Desk,100,7\n002,Chair,50,2\n003,Lamp,80,1\n004,Tray,19,4",
+                "after": "sku,product,price,stock\n002,Chair,50,2\n001,Desk,120,5\n005,\"Mat, blue\",12,3\n004,Tray,19,4\n004,Tray,20,6\n,Clock,15,1"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Change report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "summary": {
+                    "added": 1,
+                    "removed": 1,
+                    "changed": 1,
+                    "unchanged": 1,
+                    "ambiguous": 1,
+                    "flaggedRecords": 4
+                  },
+                  "keys": [
+                    "sku"
+                  ],
+                  "columns": {
+                    "introduced": [],
+                    "dropped": []
+                  },
+                  "changes": [
+                    {
+                      "key": [
+                        "001"
+                      ],
+                      "field": "price",
+                      "before": "100",
+                      "after": "120"
+                    },
+                    {
+                      "key": [
+                        "001"
+                      ],
+                      "field": "stock",
+                      "before": "7",
+                      "after": "5"
+                    }
+                  ],
+                  "added": [
+                    {
+                      "sku": "005",
+                      "product": "Mat, blue",
+                      "price": "12",
+                      "stock": "3"
+                    }
+                  ],
+                  "removed": [
+                    {
+                      "sku": "003",
+                      "product": "Lamp",
+                      "price": "80",
+                      "stock": "1"
+                    }
+                  ],
+                  "issues": [
+                    {
+                      "side": "after",
+                      "record": 6,
+                      "reason": "missing_key",
+                      "key": [
+                        ""
+                      ]
+                    },
+                    {
+                      "side": "before",
+                      "record": 4,
+                      "reason": "duplicate_group",
+                      "key": [
+                        "004"
+                      ]
+                    },
+                    {
+                      "side": "after",
+                      "record": 4,
+                      "reason": "duplicate_group",
+                      "key": [
+                        "004"
+                      ]
+                    },
+                    {
+                      "side": "after",
+                      "record": 5,
+                      "reason": "duplicate_group",
+                      "key": [
+                        "004"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "JSON error"
+          }
+        },
+        "description": "Match two flat exports by up to five fields. Find additions, removals and field edits. Isolate duplicate and missing keys for review. Return JSON or a five-sheet Excel report. Maximum 512 KiB combined request."
+      }
+    },
+    "/v1/audit": {
+      "post": {
+        "operationId": "audit",
+        "summary": "Parcel Invoice Audit",
+        "description": "Reconcile one shipment by charge code. Supply normalized expected and billed lines in cents, including negative credits. Positive net delta means billed above expected. Tolerance applies per code. Repeated amounts are review signals, even inside tolerance.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "currency": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$"
+                  },
+                  "expected": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_.:-]{1,64}$"
+                        },
+                        "cents": {
+                          "type": "integer",
+                          "minimum": -100000000,
+                          "maximum": 100000000
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "cents"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 1,
+                    "maxItems": 100
+                  },
+                  "billed": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_.:-]{1,64}$"
+                        },
+                        "cents": {
+                          "type": "integer",
+                          "minimum": -100000000,
+                          "maximum": 100000000
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "cents"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 1,
+                    "maxItems": 100
+                  },
+                  "toleranceCents": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000
+                  }
+                },
+                "required": [
+                  "currency",
+                  "expected",
+                  "billed",
+                  "toleranceCents"
+                ],
+                "additionalProperties": false
+              },
+              "example": {
+                "currency": "USD",
+                "expected": [
+                  {
+                    "code": "fuel",
+                    "cents": 250
+                  }
+                ],
+                "billed": [
+                  {
+                    "code": "fuel",
+                    "cents": 250
+                  },
+                  {
+                    "code": "fuel",
+                    "cents": 250
+                  }
+                ],
+                "toleranceCents": 0
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "currency": "USD",
+                  "netDeltaCents": 250,
+                  "discrepancies": [
+                    {
+                      "code": "fuel",
+                      "expectedCents": 250,
+                      "billedCents": 500,
+                      "deltaCents": 250,
+                      "possibleRepeats": 1
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "JSON error with error string"
+          }
+        }
+      }
+    },
+    "/v1/rates": {
+      "post": {
+        "operationId": "rates",
+        "summary": "Courier Contract Rate Comparison",
+        "description": "Rank up to 20 zone-specific offers for one parcel. Use whole outer centimetres and grams. Divisor is cubic cm per kg. Chargeable weight rounds up to the step. Supply ascending inclusive bands. Fuel basis points apply to base only, rounded half up. Include all other fees in extraCents. No live tariffs.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "currency": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$"
+                  },
+                  "lengthCm": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500
+                  },
+                  "widthCm": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500
+                  },
+                  "heightCm": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500
+                  },
+                  "grams": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100000000
+                  },
+                  "offers": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "service": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_.:-]{1,64}$"
+                        },
+                        "divisor": {
+                          "type": "integer",
+                          "minimum": 1000,
+                          "maximum": 20000
+                        },
+                        "stepGrams": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 100000000
+                        },
+                        "fuelBps": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 10000
+                        },
+                        "extraCents": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100000000
+                        },
+                        "bands": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "throughGrams": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 200000000
+                              },
+                              "baseCents": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100000000
+                              }
+                            },
+                            "required": [
+                              "throughGrams",
+                              "baseCents"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "minItems": 1,
+                          "maxItems": 30
+                        }
+                      },
+                      "required": [
+                        "service",
+                        "divisor",
+                        "stepGrams",
+                        "fuelBps",
+                        "extraCents",
+                        "bands"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 1,
+                    "maxItems": 20
+                  }
+                },
+                "required": [
+                  "currency",
+                  "lengthCm",
+                  "widthCm",
+                  "heightCm",
+                  "grams",
+                  "offers"
+                ],
+                "additionalProperties": false
+              },
+              "example": {
+                "currency": "USD",
+                "lengthCm": 30,
+                "widthCm": 20,
+                "heightCm": 20,
+                "grams": 900,
+                "offers": [
+                  {
+                    "service": "A",
+                    "divisor": 5000,
+                    "stepGrams": 500,
+                    "fuelBps": 1250,
+                    "extraCents": 100,
+                    "bands": [
+                      {
+                        "throughGrams": 2500,
+                        "baseCents": 1000
+                      }
+                    ]
+                  },
+                  {
+                    "service": "B",
+                    "divisor": 5000,
+                    "stepGrams": 500,
+                    "fuelBps": 500,
+                    "extraCents": 100,
+                    "bands": [
+                      {
+                        "throughGrams": 2500,
+                        "baseCents": 1000
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "currency": "USD",
+                  "ranked": [
+                    {
+                      "service": "B",
+                      "chargeGrams": 2500,
+                      "dimGrams": 2400,
+                      "baseCents": 1000,
+                      "fuelCents": 50,
+                      "extraCents": 100,
+                      "totalCents": 1150
+                    },
+                    {
+                      "service": "A",
+                      "chargeGrams": 2500,
+                      "dimGrams": 2400,
+                      "baseCents": 1000,
+                      "fuelCents": 125,
+                      "extraCents": 100,
+                      "totalCents": 1225
+                    }
+                  ],
+                  "unavailable": []
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "JSON error with error string"
+          }
+        }
+      }
+    },
+    "/v1/late": {
+      "post": {
+        "operationId": "late",
+        "summary": "Late Parcel Claim Triage",
+        "description": "Prioritize up to 100 completed deliveries by claim deadline. Use whole-second UTC timestamps ending in Z. Supply contract deadlines and exclusion flags. Grace is deducted before classification. The deadline is inclusive. Review candidates require manual verification. No claims are filed.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "asOf": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+                  },
+                  "graceMinutes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1440
+                  },
+                  "shipments": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "ref": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_.:-]{1,64}$"
+                        },
+                        "promised": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+                        },
+                        "delivered": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+                        },
+                        "claimBy": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+                        },
+                        "excluded": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "ref",
+                        "promised",
+                        "delivered",
+                        "claimBy",
+                        "excluded"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 1,
+                    "maxItems": 100
+                  }
+                },
+                "required": [
+                  "asOf",
+                  "graceMinutes",
+                  "shipments"
+                ],
+                "additionalProperties": false
+              },
+              "example": {
+                "asOf": "2026-10-02T12:00:00Z",
+                "graceMinutes": 15,
+                "shipments": [
+                  {
+                    "ref": "X1",
+                    "promised": "2026-10-01T12:00:00Z",
+                    "delivered": "2026-10-01T13:00:00Z",
+                    "claimBy": "2026-10-10T12:00:00Z",
+                    "excluded": false
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "review": [
+                    {
+                      "ref": "X1",
+                      "claimBy": "2026-10-10T12:00:00Z",
+                      "secondsLate": 2700,
+                      "status": "review"
+                    }
+                  ],
+                  "other": []
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "JSON error with error string"
+          }
+        }
+      }
+    }
+  }
+}

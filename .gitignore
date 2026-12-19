@@ -1,0 +1,11 @@
+.env*
+.dev.vars*
+*.pem
+*.key
+.npmrc
+.pypirc
+node_modules/
+__pycache__/
+*.egg-info/
+build/
+dist/

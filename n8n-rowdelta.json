@@ -1,0 +1,50 @@
+{
+  "name": "DataFoundry - compare two supplier exports",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "09a41531-876a-431e-8969-afa106856df8",
+      "name": "Manual start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "ad948e60-b1e8-476d-8b40-59f43471e290",
+      "name": "Compare supplier catalogues",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        230,
+        0
+      ],
+      "parameters": {
+        "url": "https://datafoundry-tools.parcel-ops.workers.dev/v1/compare",
+        "method": "POST",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"keys\":[\"sku\"],\"before\":\"sku,product,price,stock\\n001,Desk,100,7\\n002,Chair,50,2\\n003,Lamp,80,1\\n004,Tray,19,4\",\"after\":\"sku,product,price,stock\\n002,Chair,50,2\\n001,Desk,120,5\\n005,\\\"Mat, blue\\\",12,3\\n004,Tray,19,4\\n004,Tray,20,6\\n,Clock,15,1\"}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Manual start": {
+      "main": [
+        [
+          {
+            "node": "Compare supplier catalogues",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

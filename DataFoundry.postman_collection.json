@@ -1,0 +1,455 @@
+{
+  "info": {
+    "name": "DataFoundry | Geofences, CSV comparison and parcel APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Start with a saved example to see the request and response without a key. All examples use synthetic data.\n\n## Run a request\n\n1. Fork this collection into your own workspace.\n\n2. Open the RapidAPI subscription link in the request description and choose a plan for that API. Each API has a separate subscription.\n\n3. Set rapidApiKey locally in your fork. Never share or sync the value.\n\n4. Send one request. Compare the result with its saved example. Live calls count against your plan.\n\n## Choose a workflow\n\n**FenceFit** compares a proposed geofence against later labelled stops and drive-bys. **RowDelta** matches exports by ID and flags ambiguous rows. For parcel operations, compare tariffs, audit an invoice or prioritize late deliveries.\n\n## Troubleshooting\n\nFor 401 or 403, check your key and subscription. For 422, check the example fields and types. For 429, check your quota before retrying.\n\n[Explore the demos and guides](https://datafoundry-tools.parcel-ops.workers.dev/?utm_source=postman&utm_medium=collection)"
+  },
+  "variable": [
+    {
+      "key": "rapidApiKey",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "FenceFit | Calibrate a fleet geofence",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-RapidAPI-Key",
+            "value": "{{rapidApiKey}}"
+          },
+          {
+            "key": "X-RapidAPI-Host",
+            "value": "fencefit-by-datafoundry.p.rapidapi.com"
+          }
+        ],
+        "url": "https://fencefit-by-datafoundry.p.rapidapi.com/v1/calibrate",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"current\": {\n    \"lat\": -26.2,\n    \"lon\": 28.04,\n    \"radiusM\": 50\n  },\n  \"train\": [\n    {\n      \"id\": \"a0\",\n      \"lat\": -26.1991007,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": true\n    },\n    {\n      \"id\": \"a1\",\n      \"lat\": -26.1991726,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": true\n    },\n    {\n      \"id\": \"a2\",\n      \"lat\": -26.1990287,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": true\n    },\n    {\n      \"id\": \"a3\",\n      \"lat\": -26.1991456,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": true\n    },\n    {\n      \"id\": \"a4\",\n      \"lat\": -26.1990557,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": true\n    },\n    {\n      \"id\": \"a5\",\n      \"lat\": -26.2000899,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": false\n    },\n    {\n      \"id\": \"a6\",\n      \"lat\": -26.2,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": false\n    },\n    {\n      \"id\": \"a7\",\n      \"lat\": -26.1998651,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": false\n    },\n    {\n      \"id\": \"a8\",\n      \"lat\": -26.1996852,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": false\n    },\n    {\n      \"id\": \"a9\",\n      \"lat\": -26.1995953,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": false\n    }\n  ],\n  \"holdout\": [\n    {\n      \"id\": \"b0\",\n      \"lat\": -26.1991367,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": true\n    },\n    {\n      \"id\": \"b1\",\n      \"lat\": -26.1991007,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": true\n    },\n    {\n      \"id\": \"b2\",\n      \"lat\": -26.1990647,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": true\n    },\n    {\n      \"id\": \"b3\",\n      \"lat\": -26.199991,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": false\n    },\n    {\n      \"id\": \"b4\",\n      \"lat\": -26.199937,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": false\n    },\n    {\n      \"id\": \"b5\",\n      \"lat\": -26.1996583,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": false\n    }\n  ],\n  \"falseArrivalCost\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Use one independently labelled event per visit or pass-by. Split earlier observations from later test events. Compare false arrivals and missed stops on the later set. No tracking integration is required.\n\n[View plans on RapidAPI](https://rapidapi.com/DataFoundry-sWcQy-g2i/api/fencefit-by-datafoundry) · [Read the guide](https://datafoundry-tools.parcel-ops.workers.dev/fencefit?utm_source=postman&utm_medium=request)"
+      },
+      "response": [
+        {
+          "name": "200 OK | Calibrate a fleet geofence",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidApiKey}}"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "fencefit-by-datafoundry.p.rapidapi.com"
+              }
+            ],
+            "url": "https://fencefit-by-datafoundry.p.rapidapi.com/v1/calibrate",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current\": {\n    \"lat\": -26.2,\n    \"lon\": 28.04,\n    \"radiusM\": 50\n  },\n  \"train\": [\n    {\n      \"id\": \"a0\",\n      \"lat\": -26.1991007,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": true\n    },\n    {\n      \"id\": \"a1\",\n      \"lat\": -26.1991726,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": true\n    },\n    {\n      \"id\": \"a2\",\n      \"lat\": -26.1990287,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": true\n    },\n    {\n      \"id\": \"a3\",\n      \"lat\": -26.1991456,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": true\n    },\n    {\n      \"id\": \"a4\",\n      \"lat\": -26.1990557,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": true\n    },\n    {\n      \"id\": \"a5\",\n      \"lat\": -26.2000899,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": false\n    },\n    {\n      \"id\": \"a6\",\n      \"lat\": -26.2,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": false\n    },\n    {\n      \"id\": \"a7\",\n      \"lat\": -26.1998651,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": false\n    },\n    {\n      \"id\": \"a8\",\n      \"lat\": -26.1996852,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": false\n    },\n    {\n      \"id\": \"a9\",\n      \"lat\": -26.1995953,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": false\n    }\n  ],\n  \"holdout\": [\n    {\n      \"id\": \"b0\",\n      \"lat\": -26.1991367,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": true\n    },\n    {\n      \"id\": \"b1\",\n      \"lat\": -26.1991007,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": true\n    },\n    {\n      \"id\": \"b2\",\n      \"lat\": -26.1990647,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": true\n    },\n    {\n      \"id\": \"b3\",\n      \"lat\": -26.199991,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": false\n    },\n    {\n      \"id\": \"b4\",\n      \"lat\": -26.199937,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": false\n    },\n    {\n      \"id\": \"b5\",\n      \"lat\": -26.1996583,\n      \"lon\": 28.04,\n      \"accuracyM\": 4,\n      \"visit\": false\n    }\n  ],\n  \"falseArrivalCost\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Use one independently labelled event per visit or pass-by. Split earlier observations from later test events. Compare false arrivals and missed stops on the later set. No tracking integration is required.\n\n[View plans on RapidAPI](https://rapidapi.com/DataFoundry-sWcQy-g2i/api/fencefit-by-datafoundry) · [Read the guide](https://datafoundry-tools.parcel-ops.workers.dev/fencefit?utm_source=postman&utm_medium=request)"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"decision\": \"suggest_change\",\n  \"flags\": [],\n  \"sample\": {\n    \"train\": {\n      \"visits\": 5,\n      \"nonVisits\": 5\n    },\n    \"holdout\": {\n      \"visits\": 3,\n      \"nonVisits\": 3\n    },\n    \"excluded\": []\n  },\n  \"current\": {\n    \"lat\": -26.2,\n    \"lon\": 28.04,\n    \"radiusM\": 50\n  },\n  \"candidate\": {\n    \"lat\": -26.1991726,\n    \"lon\": 28.04,\n    \"radiusM\": 22\n  },\n  \"shiftM\": 92,\n  \"training\": {\n    \"before\": {\n      \"missed\": 5,\n      \"falseArrivals\": 5,\n      \"borderline\": 0,\n      \"loss\": 15\n    },\n    \"after\": {\n      \"missed\": 0,\n      \"falseArrivals\": 0,\n      \"loss\": 0,\n      \"borderline\": 0\n    }\n  },\n  \"holdout\": {\n    \"before\": {\n      \"missed\": 3,\n      \"falseArrivals\": 3,\n      \"borderline\": 0,\n      \"loss\": 9\n    },\n    \"after\": {\n      \"missed\": 0,\n      \"falseArrivals\": 0,\n      \"borderline\": 0,\n      \"loss\": 0\n    }\n  },\n  \"changedEvents\": [\n    {\n      \"id\": \"b0\",\n      \"corrected\": true\n    },\n    {\n      \"id\": \"b1\",\n      \"corrected\": true\n    },\n    {\n      \"id\": \"b2\",\n      \"corrected\": true\n    },\n    {\n      \"id\": \"b3\",\n      \"corrected\": true\n    },\n    {\n      \"id\": \"b4\",\n      \"corrected\": true\n    },\n    {\n      \"id\": \"b5\",\n      \"corrected\": true\n    }\n  ],\n  \"geojson\": {\n    \"type\": \"Feature\",\n    \"geometry\": {\n      \"type\": \"Point\",\n      \"coordinates\": [\n        28.04,\n        -26.1991726\n      ]\n    },\n    \"properties\": {\n      \"radiusM\": 22,\n      \"decision\": \"suggest_change\"\n    }\n  }\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Returns a successful report\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json()).to.have.property(\"decision\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "RowDelta | Compare CSV or JSON exports",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-RapidAPI-Key",
+            "value": "{{rapidApiKey}}"
+          },
+          {
+            "key": "X-RapidAPI-Host",
+            "value": "rowdelta-by-datafoundry.p.rapidapi.com"
+          }
+        ],
+        "url": "https://rowdelta-by-datafoundry.p.rapidapi.com/v1/compare",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"keys\": [\n    \"sku\"\n  ],\n  \"before\": \"sku,product,price,stock\\n001,Desk,100,7\\n002,Chair,50,2\\n003,Lamp,80,1\\n004,Tray,19,4\",\n  \"after\": \"sku,product,price,stock\\n002,Chair,50,2\\n001,Desk,120,5\\n005,\\\"Mat, blue\\\",12,3\\n004,Tray,19,4\\n004,Tray,20,6\\n,Clock,15,1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Use a stable ID, such as SKU. Match types across files and exclude changing timestamps. Repeated IDs go to review. Set format to xlsx for a five-sheet Excel report.\n\n[View plans on RapidAPI](https://rapidapi.com/DataFoundry-sWcQy-g2i/api/rowdelta-by-datafoundry) · [Read the guide](https://datafoundry-tools.parcel-ops.workers.dev/rowdelta?utm_source=postman&utm_medium=request)"
+      },
+      "response": [
+        {
+          "name": "200 OK | Compare CSV or JSON exports",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidApiKey}}"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "rowdelta-by-datafoundry.p.rapidapi.com"
+              }
+            ],
+            "url": "https://rowdelta-by-datafoundry.p.rapidapi.com/v1/compare",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"keys\": [\n    \"sku\"\n  ],\n  \"before\": \"sku,product,price,stock\\n001,Desk,100,7\\n002,Chair,50,2\\n003,Lamp,80,1\\n004,Tray,19,4\",\n  \"after\": \"sku,product,price,stock\\n002,Chair,50,2\\n001,Desk,120,5\\n005,\\\"Mat, blue\\\",12,3\\n004,Tray,19,4\\n004,Tray,20,6\\n,Clock,15,1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Use a stable ID, such as SKU. Match types across files and exclude changing timestamps. Repeated IDs go to review. Set format to xlsx for a five-sheet Excel report.\n\n[View plans on RapidAPI](https://rapidapi.com/DataFoundry-sWcQy-g2i/api/rowdelta-by-datafoundry) · [Read the guide](https://datafoundry-tools.parcel-ops.workers.dev/rowdelta?utm_source=postman&utm_medium=request)"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"summary\": {\n    \"added\": 1,\n    \"removed\": 1,\n    \"changed\": 1,\n    \"unchanged\": 1,\n    \"ambiguous\": 1,\n    \"flaggedRecords\": 4\n  },\n  \"keys\": [\n    \"sku\"\n  ],\n  \"columns\": {\n    \"introduced\": [],\n    \"dropped\": []\n  },\n  \"changes\": [\n    {\n      \"key\": [\n        \"001\"\n      ],\n      \"field\": \"price\",\n      \"before\": \"100\",\n      \"after\": \"120\"\n    },\n    {\n      \"key\": [\n        \"001\"\n      ],\n      \"field\": \"stock\",\n      \"before\": \"7\",\n      \"after\": \"5\"\n    }\n  ],\n  \"added\": [\n    {\n      \"sku\": \"005\",\n      \"product\": \"Mat, blue\",\n      \"price\": \"12\",\n      \"stock\": \"3\"\n    }\n  ],\n  \"removed\": [\n    {\n      \"sku\": \"003\",\n      \"product\": \"Lamp\",\n      \"price\": \"80\",\n      \"stock\": \"1\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"side\": \"after\",\n      \"record\": 6,\n      \"reason\": \"missing_key\",\n      \"key\": [\n        \"\"\n      ]\n    },\n    {\n      \"side\": \"before\",\n      \"record\": 4,\n      \"reason\": \"duplicate_group\",\n      \"key\": [\n        \"004\"\n      ]\n    },\n    {\n      \"side\": \"after\",\n      \"record\": 4,\n      \"reason\": \"duplicate_group\",\n      \"key\": [\n        \"004\"\n      ]\n    },\n    {\n      \"side\": \"after\",\n      \"record\": 5,\n      \"reason\": \"duplicate_group\",\n      \"key\": [\n        \"004\"\n      ]\n    }\n  ]\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Returns a successful report\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json()).to.have.property(\"summary\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Parcel Invoice Audit | Find billing discrepancies",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-RapidAPI-Key",
+            "value": "{{rapidApiKey}}"
+          },
+          {
+            "key": "X-RapidAPI-Host",
+            "value": "parcel-invoice-audit-by-datafoundry.p.rapidapi.com"
+          }
+        ],
+        "url": "https://parcel-invoice-audit-by-datafoundry.p.rapidapi.com/v1/audit",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"currency\": \"USD\",\n  \"expected\": [\n    {\n      \"code\": \"fuel\",\n      \"cents\": 250\n    }\n  ],\n  \"billed\": [\n    {\n      \"code\": \"fuel\",\n      \"cents\": 250\n    },\n    {\n      \"code\": \"fuel\",\n      \"cents\": 250\n    }\n  ],\n  \"toleranceCents\": 0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Send one shipment per call. Use identical charge codes and integer cents in a single currency. A positive delta means billed above expected. Repeated charges need manual verification.\n\n[View plans on RapidAPI](https://rapidapi.com/DataFoundry-sWcQy-g2i/api/parcel-invoice-audit-by-datafoundry) · [Read the guide](https://datafoundry-tools.parcel-ops.workers.dev/parcel-invoice-audit?utm_source=postman&utm_medium=request)"
+      },
+      "response": [
+        {
+          "name": "200 OK | Find billing discrepancies",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidApiKey}}"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "parcel-invoice-audit-by-datafoundry.p.rapidapi.com"
+              }
+            ],
+            "url": "https://parcel-invoice-audit-by-datafoundry.p.rapidapi.com/v1/audit",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currency\": \"USD\",\n  \"expected\": [\n    {\n      \"code\": \"fuel\",\n      \"cents\": 250\n    }\n  ],\n  \"billed\": [\n    {\n      \"code\": \"fuel\",\n      \"cents\": 250\n    },\n    {\n      \"code\": \"fuel\",\n      \"cents\": 250\n    }\n  ],\n  \"toleranceCents\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Send one shipment per call. Use identical charge codes and integer cents in a single currency. A positive delta means billed above expected. Repeated charges need manual verification.\n\n[View plans on RapidAPI](https://rapidapi.com/DataFoundry-sWcQy-g2i/api/parcel-invoice-audit-by-datafoundry) · [Read the guide](https://datafoundry-tools.parcel-ops.workers.dev/parcel-invoice-audit?utm_source=postman&utm_medium=request)"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"currency\": \"USD\",\n  \"netDeltaCents\": 250,\n  \"discrepancies\": [\n    {\n      \"code\": \"fuel\",\n      \"expectedCents\": 250,\n      \"billedCents\": 500,\n      \"deltaCents\": 250,\n      \"possibleRepeats\": 1\n    }\n  ]\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Returns a successful report\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json()).to.have.property(\"netDeltaCents\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Courier Rate Comparison | Rank shipping offers",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-RapidAPI-Key",
+            "value": "{{rapidApiKey}}"
+          },
+          {
+            "key": "X-RapidAPI-Host",
+            "value": "courier-rate-comparison-by-datafoundry.p.rapidapi.com"
+          }
+        ],
+        "url": "https://courier-rate-comparison-by-datafoundry.p.rapidapi.com/v1/rates",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"currency\": \"USD\",\n  \"lengthCm\": 30,\n  \"widthCm\": 20,\n  \"heightCm\": 20,\n  \"grams\": 900,\n  \"offers\": [\n    {\n      \"service\": \"A\",\n      \"divisor\": 5000,\n      \"stepGrams\": 500,\n      \"fuelBps\": 1250,\n      \"extraCents\": 100,\n      \"bands\": [\n        {\n          \"throughGrams\": 2500,\n          \"baseCents\": 1000\n        }\n      ]\n    },\n    {\n      \"service\": \"B\",\n      \"divisor\": 5000,\n      \"stepGrams\": 500,\n      \"fuelBps\": 500,\n      \"extraCents\": 100,\n      \"bands\": [\n        {\n          \"throughGrams\": 2500,\n          \"baseCents\": 1000\n        }\n      ]\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Supply your own zone pricing and outer dimensions. Services outside the available bands are excluded from the ranking. This is a calculator, without live tariffs.\n\n[View plans on RapidAPI](https://rapidapi.com/DataFoundry-sWcQy-g2i/api/courier-rate-comparison-by-datafoundry) · [Read the guide](https://datafoundry-tools.parcel-ops.workers.dev/courier-rate-comparison?utm_source=postman&utm_medium=request)"
+      },
+      "response": [
+        {
+          "name": "200 OK | Rank shipping offers",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidApiKey}}"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "courier-rate-comparison-by-datafoundry.p.rapidapi.com"
+              }
+            ],
+            "url": "https://courier-rate-comparison-by-datafoundry.p.rapidapi.com/v1/rates",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currency\": \"USD\",\n  \"lengthCm\": 30,\n  \"widthCm\": 20,\n  \"heightCm\": 20,\n  \"grams\": 900,\n  \"offers\": [\n    {\n      \"service\": \"A\",\n      \"divisor\": 5000,\n      \"stepGrams\": 500,\n      \"fuelBps\": 1250,\n      \"extraCents\": 100,\n      \"bands\": [\n        {\n          \"throughGrams\": 2500,\n          \"baseCents\": 1000\n        }\n      ]\n    },\n    {\n      \"service\": \"B\",\n      \"divisor\": 5000,\n      \"stepGrams\": 500,\n      \"fuelBps\": 500,\n      \"extraCents\": 100,\n      \"bands\": [\n        {\n          \"throughGrams\": 2500,\n          \"baseCents\": 1000\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Supply your own zone pricing and outer dimensions. Services outside the available bands are excluded from the ranking. This is a calculator, without live tariffs.\n\n[View plans on RapidAPI](https://rapidapi.com/DataFoundry-sWcQy-g2i/api/courier-rate-comparison-by-datafoundry) · [Read the guide](https://datafoundry-tools.parcel-ops.workers.dev/courier-rate-comparison?utm_source=postman&utm_medium=request)"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"currency\": \"USD\",\n  \"ranked\": [\n    {\n      \"service\": \"B\",\n      \"chargeGrams\": 2500,\n      \"dimGrams\": 2400,\n      \"baseCents\": 1000,\n      \"fuelCents\": 50,\n      \"extraCents\": 100,\n      \"totalCents\": 1150\n    },\n    {\n      \"service\": \"A\",\n      \"chargeGrams\": 2500,\n      \"dimGrams\": 2400,\n      \"baseCents\": 1000,\n      \"fuelCents\": 125,\n      \"extraCents\": 100,\n      \"totalCents\": 1225\n    }\n  ],\n  \"unavailable\": []\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Returns a successful report\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json()).to.have.property(\"ranked\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Late Delivery Claims | Review claim deadlines",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-RapidAPI-Key",
+            "value": "{{rapidApiKey}}"
+          },
+          {
+            "key": "X-RapidAPI-Host",
+            "value": "late-delivery-claims-by-datafoundry.p.rapidapi.com"
+          }
+        ],
+        "url": "https://late-delivery-claims-by-datafoundry.p.rapidapi.com/v1/late",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"asOf\": \"2026-10-02T12:00:00Z\",\n  \"graceMinutes\": 15,\n  \"shipments\": [\n    {\n      \"ref\": \"X1\",\n      \"promised\": \"2026-10-01T12:00:00Z\",\n      \"delivered\": \"2026-10-01T13:00:00Z\",\n      \"claimBy\": \"2026-10-10T12:00:00Z\",\n      \"excluded\": false\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Use whole-second UTC timestamps, your own deadlines and anonymous shipment references. A review flag is advisory. No claim is filed.\n\n[View plans on RapidAPI](https://rapidapi.com/DataFoundry-sWcQy-g2i/api/late-delivery-claims-by-datafoundry) · [Read the guide](https://datafoundry-tools.parcel-ops.workers.dev/late-delivery-claims?utm_source=postman&utm_medium=request)"
+      },
+      "response": [
+        {
+          "name": "200 OK | Review claim deadlines",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{rapidApiKey}}"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "late-delivery-claims-by-datafoundry.p.rapidapi.com"
+              }
+            ],
+            "url": "https://late-delivery-claims-by-datafoundry.p.rapidapi.com/v1/late",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"asOf\": \"2026-10-02T12:00:00Z\",\n  \"graceMinutes\": 15,\n  \"shipments\": [\n    {\n      \"ref\": \"X1\",\n      \"promised\": \"2026-10-01T12:00:00Z\",\n      \"delivered\": \"2026-10-01T13:00:00Z\",\n      \"claimBy\": \"2026-10-10T12:00:00Z\",\n      \"excluded\": false\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Use whole-second UTC timestamps, your own deadlines and anonymous shipment references. A review flag is advisory. No claim is filed.\n\n[View plans on RapidAPI](https://rapidapi.com/DataFoundry-sWcQy-g2i/api/late-delivery-claims-by-datafoundry) · [Read the guide](https://datafoundry-tools.parcel-ops.workers.dev/late-delivery-claims?utm_source=postman&utm_medium=request)"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"review\": [\n    {\n      \"ref\": \"X1\",\n      \"claimBy\": \"2026-10-10T12:00:00Z\",\n      \"secondsLate\": 2700,\n      \"status\": \"review\"\n    }\n  ],\n  \"other\": []\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Returns a successful report\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json()).to.have.property(\"review\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
