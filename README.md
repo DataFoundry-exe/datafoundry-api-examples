@@ -1,3 +1,5 @@
+<img src="https://datafoundry-tools.parcel-ops.workers.dev/datafoundry-logo.png" alt="DataFoundry" width="320">
+
 # DataFoundry API examples
 
 [Try FenceFit](https://datafoundry-tools.parcel-ops.workers.dev/playground?product=calibrate&utm_source=github) · [Compare CSV exports](https://datafoundry-tools.parcel-ops.workers.dev/playground?product=compare&utm_source=github) · [OpenAPI](openapi.json) · [Postman](DataFoundry.postman_collection.json)
