@@ -1,0 +1,1 @@
+{"name":"datafoundry-tools-client","version":"0.1.0","type":"module","main":"index.mjs","types":"index.d.ts","files":["index.mjs","index.d.ts","mcp.mjs","tools.json"],"bin":{"datafoundry-mcp":"mcp.mjs"},"engines":{"node":">=20"},"description":"Direct DataFoundry API client and JSON-only stdio MCP tools for Node"}

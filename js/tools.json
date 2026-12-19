@@ -1,0 +1,457 @@
+[
+  {
+    "name": "calibrate",
+    "description": "Audit one circular fleet geofence against independent confirmed stops and nearby non-visits. Compare missed stops and false arrivals on later events. Returns candidate center, radius, changed event IDs and review flags. Label one WGS84 point per independent event. Use opaque IDs. falseArrivalCost is the relative cost of a false arrival versus a missed visit. Distances in metres. Advisory only. Successful calls use quota. Return JSON only.",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "current",
+        "train",
+        "holdout",
+        "falseArrivalCost"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "current": {
+          "type": "object",
+          "required": [
+            "lat",
+            "lon",
+            "radiusM"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "radiusM": {
+              "type": "number",
+              "minimum": 5,
+              "maximum": 5000
+            }
+          }
+        },
+        "train": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 160,
+          "items": {
+            "type": "object",
+            "required": [
+              "lat",
+              "lon",
+              "accuracyM",
+              "visit",
+              "id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "lat": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "lon": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "accuracyM": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 5000
+              },
+              "visit": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,48}$"
+              }
+            }
+          }
+        },
+        "holdout": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 160,
+          "items": {
+            "type": "object",
+            "required": [
+              "lat",
+              "lon",
+              "accuracyM",
+              "visit",
+              "id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "lat": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "lon": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "accuracyM": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 5000
+              },
+              "visit": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,48}$"
+              }
+            }
+          }
+        },
+        "falseArrivalCost": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 100
+        }
+      }
+    }
+  },
+  {
+    "name": "compare",
+    "description": "Match two flat exports by up to five fields. Find additions, removals and field edits. Isolate duplicate and missing keys for review. Return JSON or a five-sheet Excel report. Maximum 512 KiB combined request. Successful calls use quota. Return JSON only.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "keys",
+        "before",
+        "after"
+      ],
+      "properties": {
+        "before": {
+          "oneOf": [
+            {
+              "type": "string",
+              "description": "Comma-delimited CSV with unique headers"
+            },
+            {
+              "type": "array",
+              "maxItems": 2000,
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ]
+        },
+        "after": {
+          "oneOf": [
+            {
+              "type": "string",
+              "description": "Comma-delimited CSV with unique headers"
+            },
+            {
+              "type": "array",
+              "maxItems": 2000,
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ]
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "maxItems": 5,
+          "minItems": 1
+        },
+        "ignore": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "maxItems": 60
+        },
+        "trim": {
+          "type": "boolean"
+        },
+        "tolerance": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "audit",
+    "description": "Reconcile one shipment by charge code. Supply normalized expected and billed lines in cents, including negative credits. Positive net delta means billed above expected. Tolerance applies per code. Repeated amounts are review signals, even inside tolerance. Successful calls use quota. Return JSON only.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "expected": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.:-]{1,64}$"
+              },
+              "cents": {
+                "type": "integer",
+                "minimum": -100000000,
+                "maximum": 100000000
+              }
+            },
+            "required": [
+              "code",
+              "cents"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "billed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.:-]{1,64}$"
+              },
+              "cents": {
+                "type": "integer",
+                "minimum": -100000000,
+                "maximum": 100000000
+              }
+            },
+            "required": [
+              "code",
+              "cents"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "toleranceCents": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000000
+        }
+      },
+      "required": [
+        "currency",
+        "expected",
+        "billed",
+        "toleranceCents"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "rates",
+    "description": "Rank up to 20 zone-specific offers for one parcel. Use whole outer centimetres and grams. Divisor is cubic cm per kg. Chargeable weight rounds up to the step. Supply ascending inclusive bands. Fuel basis points apply to base only, rounded half up. Include all other fees in extraCents. No live tariffs. Successful calls use quota. Return JSON only.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "lengthCm": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        },
+        "widthCm": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        },
+        "heightCm": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        },
+        "grams": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000000
+        },
+        "offers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "service": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.:-]{1,64}$"
+              },
+              "divisor": {
+                "type": "integer",
+                "minimum": 1000,
+                "maximum": 20000
+              },
+              "stepGrams": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000000
+              },
+              "fuelBps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000
+              },
+              "extraCents": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000000
+              },
+              "bands": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "throughGrams": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 200000000
+                    },
+                    "baseCents": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100000000
+                    }
+                  },
+                  "required": [
+                    "throughGrams",
+                    "baseCents"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "maxItems": 30
+              }
+            },
+            "required": [
+              "service",
+              "divisor",
+              "stepGrams",
+              "fuelBps",
+              "extraCents",
+              "bands"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "currency",
+        "lengthCm",
+        "widthCm",
+        "heightCm",
+        "grams",
+        "offers"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "late",
+    "description": "Prioritize up to 100 completed deliveries by claim deadline. Use whole-second UTC timestamps ending in Z. Supply contract deadlines and exclusion flags. Grace is deducted before classification. The deadline is inclusive. Review candidates require manual verification. No claims are filed. Successful calls use quota. Return JSON only.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "asOf": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "graceMinutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1440
+        },
+        "shipments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ref": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.:-]{1,64}$"
+              },
+              "promised": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+              },
+              "delivered": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+              },
+              "claimBy": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+              },
+              "excluded": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "ref",
+              "promised",
+              "delivered",
+              "claimBy",
+              "excluded"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "asOf",
+        "graceMinutes",
+        "shipments"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
